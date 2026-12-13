@@ -132,6 +132,25 @@ export const cambiarTienda = (
   cambios: Partial<Pick<TiendaDePlataforma, "nombre" | "plan" | "plantilla" | "activa">>,
 ) => pedir<TiendaDePlataforma>(`/plataforma/tiendas/${slug}`, "PATCH", cambios);
 
+/**
+ * Baja la presentación final del proyecto. Va con la sesión puesta, así que no
+ * sirve un enlace directo: se pide, se arma un objeto temporal y se suelta.
+ */
+export async function descargarPresentacion(): Promise<void> {
+  const respuesta = await pedirConSesion("/plataforma/presentacion");
+  if (!respuesta.ok) {
+    throw await leerError(respuesta);
+  }
+  const contenido = await respuesta.blob();
+
+  const url = URL.createObjectURL(contenido);
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = "DealCommerce - Presentación Final Capstone.pptx";
+  enlace.click();
+  URL.revokeObjectURL(url);
+}
+
 export const obtenerSolicitudes = () => pedir<SolicitudDeAcceso[]>("/plataforma/solicitudes");
 
 export const cambiarSolicitud = (id: number, cambios: Partial<Pick<SolicitudDeAcceso, "estado" | "notas">>) =>

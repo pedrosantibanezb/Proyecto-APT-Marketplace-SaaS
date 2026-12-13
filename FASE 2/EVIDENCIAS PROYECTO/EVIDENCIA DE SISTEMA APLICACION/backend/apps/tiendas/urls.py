@@ -15,6 +15,7 @@ from apps.tiendas.plataforma import (
     TiendaDePlataforma,
     TiendasDePlataforma,
 )
+from apps.tiendas.presentacion import PresentacionFinal
 from apps.tiendas.views import PedirAcceso, PerfilDeTienda, TiendaPublica
 
 urlpatterns = [
@@ -63,5 +64,10 @@ urlpatterns = [
         "plataforma/registros",
         RegistrosDePlataforma.as_view(),
         name="plataforma-registros",
+    ),
+    path(
+        "plataforma/presentacion",
+        PresentacionFinal.as_view(),
+        name="plataforma-presentacion",
     ),
 ]
