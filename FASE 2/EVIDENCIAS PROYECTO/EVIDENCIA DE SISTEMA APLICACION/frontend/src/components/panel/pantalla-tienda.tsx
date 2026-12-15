@@ -12,6 +12,7 @@ import { esHexadecimal, paletaParaFondoClaro } from "@/lib/color";
 import type { Paleta } from "@/lib/color";
 import type { CambiosDelPerfil, PerfilDeTienda } from "@/lib/tipos-panel";
 
+import { DatosDePruebaWebpay } from "./datos-prueba-webpay";
 import { EditorDelPie } from "./editor-pie";
 import { Cabecera, Cargando, Error as Aviso, Tarjeta } from "./piezas";
 import { SelectorDeColor } from "./selector-de-color";
@@ -371,6 +372,7 @@ function Formulario({
                 Activar
               </label>
             </div>
+            <DatosDePruebaWebpay />
           </Tarjeta>
         </div>
 
